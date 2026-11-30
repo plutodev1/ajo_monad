@@ -13,8 +13,18 @@ Built at Boundless Build Day, Uyo, 12 Nov 2026.
 
 Esusu circles as a Soroban smart contract ([`stellar/contracts/ajo-circle`](stellar/contracts/ajo-circle/src/lib.rs)):
 
-- **Start a circle.** Name it, set the amount and how often (daily, weekly, monthly, or every 5 minutes
-  for a live demo), and list the members by name in the order they collect.
+- **Start a circle.** Name it, write your own name, set the amount and how often (every 5 minutes for a
+  live demo, daily, weekly, monthly or every 3 months), then share the link or QR code. Members join with
+  their own wallets and names, up to 30 per circle. Everyone locks a deposit that covers a missed turn.
+- **Circle types.** Collect in joining order, in an order the host sets, or by random draw at the start.
+  Run 1 to 12 rounds, so everyone can collect more than once.
+- **Emergency swap.** Two members who haven't collected yet can swap places: one asks, the other accepts.
+- **Reputation.** Every member's paid and missed turns follow them across circles in the book, and a host
+  can require a clean record (or at most 1 or 3 missed turns) to join.
+- **Reminders.** A countdown to each deadline, an "Add to calendar" file with alerts, a "Remind the group on
+  WhatsApp" message, and browser notifications while the page is open.
+- **Local languages.** English, Pidgin, Yorùbá, Igbo and Hausa across the whole app (machine-drafted;
+  native-speaker review welcome).
 - **Pay in.** Each member puts in their share with one signature. There is no separate "approve" step on Stellar.
 - **Automatic payout.** The moment the last member pays, the contract sends the whole pot to the member
   whose turn it is. Nobody holds the money in between.
@@ -28,22 +38,22 @@ open the link, click **Open my wallet**, then **Get free test XLM**, and start a
 
 | Book | Contract on Stellar testnet |
 | --- | --- |
-| Test XLM (the default) | [`CCQW4QKW…MSGSO`](https://stellar.expert/explorer/testnet/contract/CCQW4QKWXNV7Q2PQJAYUQUXKJGQCYNA2XUN67HDZTZYBJ4WZHURMSGSO) |
-| Test USDC ([open it](https://plutodev1.github.io/ajo_monad/stellar.html?book=CAZUKYSUKKIRWKDDAANZK4IXHYBDA56HNNJUOXBBXC5NRI3FSL5CHAAA)) | [`CAZUKYSU…CHAAA`](https://stellar.expert/explorer/testnet/contract/CAZUKYSUKKIRWKDDAANZK4IXHYBDA56HNNJUOXBBXC5NRI3FSL5CHAAA) |
+| Test XLM (the default) | [`CCQLOBRI…Q22PN`](https://stellar.expert/explorer/testnet/contract/CCQLOBRI7IKID57LCR6HJNQ4MJTEXSAFPJMSGN74PKSZTXU3AM5Q22PN) |
+| Test USDC ([open it](https://plutodev1.github.io/ajo_monad/stellar.html?book=CCRQZ65VWIE5YODRWKLKNMB7EYOIPZBJCLZWIHXWTBYNHWV67FPCHXQJ)) | [`CCRQZ65V…HXQJ`](https://stellar.expert/explorer/testnet/contract/CCRQZ65VWIE5YODRWKLKNMB7EYOIPZBJCLZWIHXWTBYNHWV67FPCHXQJ) |
 
 Add `?book=new` to the link to set up a separate book for your own community (two signatures).
 
 **For developers**
 
 ```bash
-cd stellar && cargo test            # 10 contract tests
+cd stellar && cargo test            # 26 contract tests
 ./build.sh                          # rebuild the contract and re-embed it in the web app
 cd ../web && npm ci && npm run e2e  # deploy a fresh book on testnet and run a full circle end to end
 ```
 
 Fees are a fraction of a cent and payments settle in about five seconds, which is what makes small daily
-or weekly contributions practical. Next on the roadmap: member deposits against default, onchain
-reputation across circles, and naira on/off-ramps through Stellar anchors.
+or weekly contributions practical. Next on the roadmap: SMS and email reminders, and naira on/off-ramps
+through Stellar anchors.
 
 ---
 

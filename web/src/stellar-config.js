@@ -5,9 +5,9 @@
 // `?book=new` shows the one-time setup screen to start another one.
 // Deploy a fresh book with `npm run deploy:stellar` (see scripts/deploy.mjs).
 export const STELLAR = {
-  // Stellar testnet, kept in test XLM (deployed 12 Nov 2026)
-  circles: "CCQW4QKWXNV7Q2PQJAYUQUXKJGQCYNA2XUN67HDZTZYBJ4WZHURMSGSO",
+  // Stellar testnet, kept in test XLM (deployed 30 Nov 2026)
+  circles: "CCQLOBRI7IKID57LCR6HJNQ4MJTEXSAFPJMSGN74PKSZTXU3AM5Q22PN",
 };
 
 // The same contract, kept in test USDC:
-// https://plutodev1.github.io/ajo_monad/stellar.html?book=CAZUKYSUKKIRWKDDAANZK4IXHYBDA56HNNJUOXBBXC5NRI3FSL5CHAAA
+// https://plutodev1.github.io/ajo_monad/stellar.html?book=CCRQZ65VWIE5YODRWKLKNMB7EYOIPZBJCLZWIHXWTBYNHWV67FPCHXQJ
